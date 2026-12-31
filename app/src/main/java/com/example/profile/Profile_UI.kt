@@ -23,6 +23,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,9 +37,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun Profile_UI() {
+fun Profile_UI(viewModel: ProfileViewModel = viewModel() ) {
 
     Column(
         modifier = Modifier
@@ -48,6 +50,7 @@ fun Profile_UI() {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
+
                 .padding(top = 32.dp, bottom = 16.dp),
             elevation = CardDefaults.cardElevation(3.dp),
             colors = CardDefaults.cardColors(containerColor = Color(0xFFF0F8FF))
@@ -139,7 +142,10 @@ fun Profile_UI() {
                 usertext = name,
                 image = R.drawable.ic_launcher_foreground,
                 hint = "Enter Name",
-                onValueChange = { name = it }
+                onValueChange = {
+                    name = it
+                    viewModel.updateName(it)
+                }
             )
 
             CardItems(
@@ -147,7 +153,10 @@ fun Profile_UI() {
                 usertext = age,
                 image = R.drawable.ic_launcher_foreground,
                 hint = "Enter Age",
-                onValueChange = { age = it }
+                onValueChange = {
+                    age = it
+                    viewModel.updateAge(it)
+                }
             )
 
             CardItems(
@@ -155,7 +164,10 @@ fun Profile_UI() {
                 usertext = email,
                 image = R.drawable.ic_launcher_foreground,
                 hint = "Enter Email",
-                onValueChange = { email = it }
+                onValueChange = {
+                    email = it
+                    viewModel.updateEmail(it)
+                }
             )
 
             Text(
@@ -171,7 +183,9 @@ fun Profile_UI() {
         Spacer(modifier = Modifier.height(20.dp))
 
         Button(
-            onClick = {},
+            onClick = {
+                viewModel.saveProfile()
+            },
             shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color.Blue)
         ) {
@@ -261,7 +275,8 @@ fun CardItems(
         )
 
         OutlinedTextField(
-            value = usertext, onValueChange = { onValueChange },
+            value = usertext,
+            onValueChange = onValueChange,
             placeholder = {
                 Text(
                     text = hint,
@@ -277,7 +292,6 @@ fun CardItems(
                         modifier = Modifier.size(40.dp),
                         colorFilter = ColorFilter.tint(color = Color.Black)
                     )
-                    Text(usertext)
                 }
             },
             modifier = Modifier

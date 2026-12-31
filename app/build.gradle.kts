@@ -56,10 +56,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     // Import the Firebase BoM
-    implementation(platform("com.google.firebase:firebase-bom:34.15.0"))
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
 
-
-    // TODO: Add the dependencies for Firebase products you want to use
-    // When using the BoM, don't specify versions in Firebase dependencies
-    implementation("com.google.firebase:firebase-analytics")
+    // ViewModel
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
 }
