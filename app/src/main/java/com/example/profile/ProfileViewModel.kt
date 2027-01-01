@@ -75,6 +75,7 @@ class ProfileViewModel : ViewModel() {
                     val email = doc.getString("email") ?: ""
                     val age = doc.getString("age") ?: ""
                     list.add(
+
                         UserProfile(
                             name = name,
                             email = email,
